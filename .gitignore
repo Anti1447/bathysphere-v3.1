@@ -1,0 +1,8 @@
+build/
+bathysphere/lib/
+__pycache__/
+*.pyc
+runs/
+collision_meshes/
+*.cmf
+*.pt
