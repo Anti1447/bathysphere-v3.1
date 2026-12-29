@@ -46,6 +46,44 @@ real time.
 
 `python tools/benchmark.py --meshes <meshes>` measures your own card. With `--repo path/to/original/Bathysphere` it measures the original in the same way.
 
+## Compared with EclipseRL
+
+[EclipseRL](https://github.com/NotFabii/EclipseRL) is the successor of Bathysphere by the same author. Measured on 2026-12-29.
+
+**Accuracy**, the same 210 Octane recordings as above (they come from EclipseRL), error after 1 second in uu:
+
+| | **this simulator** | EclipseRL 2.1.0 | EclipseRL 2.2.1 | RocketSim 0.4.0 |
+|---|---|---|---|---|
+| half / 90% of the scenes below | **0.01 / 1.1** | 0.27 / 13.2 | 0.19 / 1.9 | 0.01 / 0.7 |
+| stays within 2 uu to the end of the scene | **90%** | 73% | 80% | 92% |
+| EclipseRL's 116 recorded demolition crashes: right car, right moment (within 2 ticks) | 113 | 97 | 113 | not measured |
+
+Roof and auto-flip scenes are about level (0.91 / 3.8 here, 0.84 / 3.9 in 2.2.1). All replays ran on the processor, with the same physics code that runs on the
+card. The script for the EclipseRL columns is not part of this repository.
+
+**Speed**, RTX 3090 limited to 200 W, 16,384 games, 8 ticks a step, in game ticks/s. EclipseRL is about twice as fast:
+
+| mode | **this simulator** | EclipseRL 2.1.0 |
+|---|---|---|
+| 1v1 | 12.8M | **24.8M** |
+| 2v2 | 7.9M | **16.1M** |
+| 3v3 | 5.7M | **11.3M** |
+
+Each was measured with its own benchmark script. 2.2.1 has not been measured on this card.
+
+**Features**
+
+| only here | only in EclipseRL |
+|---|---|
+| RocketSim 0.4.0 rules | all six hitboxes |
+| runs on the processor from Python too | training on several cards |
+| copy a whole game into any number of sims | export to RLBot |
+| wavedash detector | attention networks, faster training code |
+| GCO recipe and research notes | ready-made start situations, Elo ratings |
+
+Both have uneven teams, delayed actions, ball prediction and Muon (here in `examples/gco`). Take this one when accuracy matters most, EclipseRL when speed, other cars
+or several cards do.
+
 ## What you need
 
 - An NVIDIA card (RTX 20 or newer), CUDA Toolkit 12.x, CMake 3.24+, a C++17 compiler, Python 3.10+ with PyTorch
